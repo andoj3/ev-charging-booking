@@ -1,12 +1,16 @@
+# syntax=docker/dockerfile:1
+
 FROM eclipse-temurin:25-jdk AS build
 WORKDIR /workspace
 
 COPY mvnw pom.xml ./
 COPY .mvn .mvn
-RUN chmod +x mvnw && ./mvnw -B -q dependency:go-offline
+RUN --mount=type=cache,target=/root/.m2 \
+    chmod +x mvnw && ./mvnw -B -q dependency:go-offline
 
 COPY src src
-RUN ./mvnw -B -q package -DskipTests && cp target/*.jar app.jar
+RUN --mount=type=cache,target=/root/.m2 \
+    ./mvnw -B -q package -DskipTests && cp target/*.jar app.jar
 
 FROM eclipse-temurin:25-jre
 WORKDIR /app

@@ -1,0 +1,27 @@
+package com.evcharging.station;
+
+import org.flywaydb.core.Flyway;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Import;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+@Import(TestcontainersConfiguration.class)
+@SpringBootTest
+class StationServiceApplicationTests {
+
+    @Autowired
+    Flyway flyway;
+
+    @Test
+    void contextStartsAndFlywayAppliesBaseline() {
+        var current = flyway.info().current();
+
+        assertThat(current).isNotNull();
+        assertThat(current.getVersion().getVersion()).isEqualTo("1");
+        assertThat(current.getDescription()).isEqualTo("baseline");
+        assertThat(current.getState().isApplied()).isTrue();
+    }
+}
