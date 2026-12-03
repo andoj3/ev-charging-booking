@@ -6,6 +6,8 @@ spring:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/station}
     username: ${DB_USER:station}
     password: ${DB_PASSWORD:}
+    hikari:
+      connection-timeout: 3000
 
   jpa:
     hibernate:
