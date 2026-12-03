@@ -8,6 +8,7 @@ import org.springframework.context.annotation.Import;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+// TC-001
 @Import(TestcontainersConfiguration.class)
 @SpringBootTest
 class AuthServiceApplicationTests {

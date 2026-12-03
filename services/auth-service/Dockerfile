@@ -1,5 +1,4 @@
 # syntax=docker/dockerfile:1
-
 FROM eclipse-temurin:25-jdk AS build
 WORKDIR /workspace
 
@@ -9,6 +8,7 @@ RUN --mount=type=cache,target=/root/.m2 \
     chmod +x mvnw && ./mvnw -B -q dependency:go-offline
 
 COPY src src
+# tests need docker (testcontainers), so they run in CI instead
 RUN --mount=type=cache,target=/root/.m2 \
     ./mvnw -B -q package -DskipTests && cp target/*.jar app.jar
 

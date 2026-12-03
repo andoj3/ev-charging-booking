@@ -14,6 +14,7 @@ import com.evcharging.booking.TestcontainersConfiguration;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+// TC-002
 @SpringBootTest
 @AutoConfigureMockMvc
 @Import(TestcontainersConfiguration.class)

@@ -1,5 +1,3 @@
-#
-
 name: evcharging
 
 x-postgres: &postgres
@@ -10,9 +8,6 @@ x-postgres: &postgres
     interval: 5s
     timeout: 3s
     retries: 10
-
-x-service: &service
-  restart: unless-stopped
 
 services:
   auth-db:
@@ -54,7 +49,7 @@ services:
       RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER:?set RABBITMQ_DEFAULT_USER in infra/.env}
       RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS:?set RABBITMQ_DEFAULT_PASS in infra/.env}
     ports:
-      - "${RABBITMQ_UI_PORT:-15672}:15672"   # management UI
+      - "${RABBITMQ_UI_PORT:-15672}:15672"
     healthcheck:
       test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
       interval: 10s
@@ -62,23 +57,24 @@ services:
       retries: 10
     volumes: [rabbitmq-data:/var/lib/rabbitmq]
 
+  # service ports are published only until the gateway exists
   auth-service:
-    <<: *service
     build: ../services/auth-service
     image: evcharging/auth-service:dev
+    restart: unless-stopped
     environment:
       SERVER_PORT: 8081
       DB_URL: jdbc:postgresql://auth-db:5432/auth
       DB_USER: auth
       DB_PASSWORD: ${AUTH_DB_PASSWORD}
     depends_on:
-      auth-db: { condition: service_healthy }   # wait until the DB accepts connections
+      auth-db: { condition: service_healthy }
     ports: ["${AUTH_PORT:-8081}:8081"]
 
   station-service:
-    <<: *service
     build: ../services/station-service
     image: evcharging/station-service:dev
+    restart: unless-stopped
     environment:
       SERVER_PORT: 8082
       DB_URL: jdbc:postgresql://station-db:5432/station
@@ -89,9 +85,9 @@ services:
     ports: ["${STATION_PORT:-8082}:8082"]
 
   booking-service:
-    <<: *service
     build: ../services/booking-service
     image: evcharging/booking-service:dev
+    restart: unless-stopped
     environment:
       SERVER_PORT: 8083
       DB_URL: jdbc:postgresql://booking-db:5432/booking
@@ -102,9 +98,9 @@ services:
     ports: ["${BOOKING_PORT:-8083}:8083"]
 
   analytics-service:
-    <<: *service
     build: ../services/analytics-service
     image: evcharging/analytics-service:dev
+    restart: unless-stopped
     environment:
       SERVER_PORT: 8084
       DB_URL: jdbc:postgresql://analytics-db:5432/analytics
