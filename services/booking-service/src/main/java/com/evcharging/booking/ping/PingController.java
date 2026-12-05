@@ -8,8 +8,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class PingController {
 
-    static final String SERVICE = "booking";
-    static final String VERSION = "0.1.0";
+    private static final String SERVICE = "booking";
+    private static final String VERSION = "0.1.0";
 
     @GetMapping("/api/booking/ping")
     public PingResponse ping() {
