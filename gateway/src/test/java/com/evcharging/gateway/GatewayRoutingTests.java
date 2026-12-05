@@ -108,6 +108,8 @@ class GatewayRoutingTests {
                 "/api/stations/../../internal/connectors/1/bookability",
                 "/api/stations/%2e%2e/%2e%2e/internal/x",
                 "/api/stations/.%2e/internal/x",
+                "/api/stations/..;/..;/internal/x",
+                "/api/stations/..;a=b/internal/x",
                 "/api/stations/%2E/ping")) {
             client.get().uri(URI.create("http://localhost:" + port + path)).exchange()
                     .expectStatus().isBadRequest();

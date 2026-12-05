@@ -33,7 +33,8 @@ public class DotSegmentFilter implements WebFilter {
 
     private boolean hasDotSegment(String rawPath) {
         for (String segment : rawPath.split("/")) {
-            String decoded = segment.replaceAll("(?i)%2e", ".");
+            // tomcat ignores ";params", so "..;" still means ".."
+            String decoded = segment.replaceAll("(?i)%2e", ".").replaceAll("(?i)(;|%3b).*", "");
             if (decoded.equals(".") || decoded.equals("..")) {
                 return true;
             }
