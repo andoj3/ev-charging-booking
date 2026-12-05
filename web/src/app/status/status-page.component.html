@@ -47,13 +47,13 @@
       <th mat-header-cell *matHeaderCellDef>Last updated</th>
       <td mat-cell *matCellDef="let s">
         @if (s.lastUpdated) {
-          {{ s.lastUpdated | date: 'HH:mm:ss' : 'Europe/Athens' }}
+          {{ s.lastUpdated | date: 'HH:mm:ss' : timeZone }}
         } @else {
           -
         }
         @if (s.downSince) {
           <br />
-          <span class="since">unreachable since {{ s.downSince | date: 'HH:mm:ss' : 'Europe/Athens' }}</span>
+          <span class="since">unreachable since {{ s.downSince | date: 'HH:mm:ss' : timeZone }}</span>
         }
       </td>
     </ng-container>
