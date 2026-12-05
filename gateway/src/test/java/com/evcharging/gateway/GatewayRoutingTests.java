@@ -1,5 +1,6 @@
 package com.evcharging.gateway;
 
+import java.net.URI;
 import java.util.List;
 
 import com.github.tomakehurst.wiremock.junit5.WireMockExtension;
@@ -8,6 +9,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.boot.webtestclient.autoconfigure.AutoConfigureWebTestClient;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
@@ -34,6 +36,9 @@ class GatewayRoutingTests {
     static WireMockExtension analytics = upstream();
     @RegisterExtension
     static WireMockExtension web = upstream();
+
+    @LocalServerPort
+    int port;
 
     @Autowired
     WebTestClient client;
@@ -90,6 +95,23 @@ class GatewayRoutingTests {
     void internalPathsReturn404AndReachNoUpstream() {
         client.get().uri("/internal/connectors/1/bookability").exchange()
                 .expectStatus().isNotFound();
+
+        for (var upstream : allUpstreams()) {
+            assertThat(upstream.getAllServeEvents()).isEmpty();
+        }
+    }
+
+    // TC-020
+    @Test
+    void pathsWithDotSegmentsAreRejectedBeforeAnyUpstreamCall() {
+        for (var path : List.of(
+                "/api/stations/../../internal/connectors/1/bookability",
+                "/api/stations/%2e%2e/%2e%2e/internal/x",
+                "/api/stations/.%2e/internal/x",
+                "/api/stations/%2E/ping")) {
+            client.get().uri(URI.create("http://localhost:" + port + path)).exchange()
+                    .expectStatus().isBadRequest();
+        }
 
         for (var upstream : allUpstreams()) {
             assertThat(upstream.getAllServeEvents()).isEmpty();

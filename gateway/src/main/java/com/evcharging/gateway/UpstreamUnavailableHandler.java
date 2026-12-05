@@ -4,6 +4,8 @@ import java.net.ConnectException;
 import java.net.UnknownHostException;
 import java.nio.charset.StandardCharsets;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.core.annotation.Order;
 import org.springframework.core.io.buffer.DataBuffer;
 import org.springframework.http.HttpStatus;
@@ -18,14 +20,17 @@ import reactor.core.publisher.Mono;
 @Order(-2)
 public class UpstreamUnavailableHandler implements WebExceptionHandler {
 
+    private static final Logger log = LoggerFactory.getLogger(UpstreamUnavailableHandler.class);
+
     private static final String BODY = """
-            {"title":"Service Unavailable","status":503,"detail":"The service did not respond. Try again shortly."}""";
+            {"title":"Service Unavailable","status":503,"detail":"The service is not available."}""";
 
     @Override
     public Mono<Void> handle(ServerWebExchange exchange, Throwable error) {
         if (!isUpstreamDown(error) || exchange.getResponse().isCommitted()) {
             return Mono.error(error);
         }
+        log.warn("503 for {}: {}", exchange.getRequest().getPath(), rootCause(error).getClass().getSimpleName());
         var response = exchange.getResponse();
         response.setStatusCode(HttpStatus.SERVICE_UNAVAILABLE);
         response.getHeaders().setContentType(MediaType.APPLICATION_PROBLEM_JSON);
@@ -44,5 +49,13 @@ public class UpstreamUnavailableHandler implements WebExceptionHandler {
             }
         }
         return false;
+    }
+
+    private Throwable rootCause(Throwable error) {
+        Throwable t = error;
+        while (t.getCause() != null) {
+            t = t.getCause();
+        }
+        return t;
     }
 }
