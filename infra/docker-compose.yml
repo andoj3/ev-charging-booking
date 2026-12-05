@@ -117,10 +117,10 @@ services:
       ANALYTICS_URL: http://analytics-service:8084
       WEB_URL: http://web:80
     depends_on:
-      auth-service: { condition: service_healthy }
-      station-service: { condition: service_healthy }
-      booking-service: { condition: service_healthy }
-      analytics-service: { condition: service_healthy }
+      auth-service: { condition: service_started }
+      station-service: { condition: service_started }
+      booking-service: { condition: service_started }
+      analytics-service: { condition: service_started }
       web: { condition: service_healthy }
     ports:
       - "${GATEWAY_PORT:-8080}:8080"
