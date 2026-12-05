@@ -23,8 +23,8 @@ export const TIMEOUT_MS = 3000;
 
 export const SERVICES = [
   { name: 'Authentication', path: '/api/auth/ping' },
-  { name: 'Station', path: '/api/station/ping' },
-  { name: 'Booking', path: '/api/booking/ping' },
+  { name: 'Station', path: '/api/stations/ping' },
+  { name: 'Booking', path: '/api/bookings/ping' },
   { name: 'Analytics', path: '/api/analytics/ping' },
 ];
 

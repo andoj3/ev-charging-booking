@@ -11,7 +11,7 @@ public class PingController {
     private static final String SERVICE = "booking";
     private static final String VERSION = "0.1.0";
 
-    @GetMapping("/api/booking/ping")
+    @GetMapping("/api/bookings/ping")
     public PingResponse ping() {
         return new PingResponse(SERVICE, VERSION, Instant.now().toString());
     }

@@ -25,7 +25,7 @@ class PingControllerTests {
 
     @Test
     void pingReturnsServiceNameVersionAndTime() {
-        var result = mvc.get().uri("/api/station/ping").exchange();
+        var result = mvc.get().uri("/api/stations/ping").exchange();
 
         assertThat(result).hasStatus(HttpStatus.OK);
         assertThat(result).bodyJson().extractingPath("$.service").isEqualTo("station");
