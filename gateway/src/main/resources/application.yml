@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: auth
+              uri: ${AUTH_URL:http://localhost:8081}
+              predicates:
+                - Path=/api/auth/**
+            - id: station
+              uri: ${STATION_URL:http://localhost:8082}
+              predicates:
+                - Path=/api/stations/**,/api/connectors/**
+            - id: booking
+              uri: ${BOOKING_URL:http://localhost:8083}
+              predicates:
+                - Path=/api/bookings/**,/api/availability/**
+            - id: analytics
+              uri: ${ANALYTICS_URL:http://localhost:8084}
+              predicates:
+                - Path=/api/analytics/**
+            - id: web
+              uri: ${WEB_URL:http://localhost:4200}
+              predicates:
+                - Path=/**
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
