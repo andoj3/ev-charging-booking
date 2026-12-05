@@ -6,6 +6,12 @@ spring:
       server:
         webflux:
           routes:
+            - id: block-internal
+              uri: no://op # never proxied, the filter answers
+              predicates:
+                - Path=/internal/**
+              filters:
+                - SetStatus=404
             - id: auth
               uri: ${AUTH_URL:http://localhost:8081}
               predicates:
