@@ -1,0 +1,48 @@
+package com.evcharging.gateway;
+
+import java.net.ConnectException;
+import java.net.UnknownHostException;
+import java.nio.charset.StandardCharsets;
+
+import org.springframework.core.annotation.Order;
+import org.springframework.core.io.buffer.DataBuffer;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.stereotype.Component;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.server.ServerWebExchange;
+import org.springframework.web.server.WebExceptionHandler;
+import reactor.core.publisher.Mono;
+
+@Component
+@Order(-2)
+public class UpstreamUnavailableHandler implements WebExceptionHandler {
+
+    private static final String BODY = """
+            {"title":"Service Unavailable","status":503,"detail":"The service did not respond. Try again shortly."}""";
+
+    @Override
+    public Mono<Void> handle(ServerWebExchange exchange, Throwable error) {
+        if (!isUpstreamDown(error) || exchange.getResponse().isCommitted()) {
+            return Mono.error(error);
+        }
+        var response = exchange.getResponse();
+        response.setStatusCode(HttpStatus.SERVICE_UNAVAILABLE);
+        response.getHeaders().setContentType(MediaType.APPLICATION_PROBLEM_JSON);
+        DataBuffer buffer = response.bufferFactory().wrap(BODY.getBytes(StandardCharsets.UTF_8));
+        return response.writeWith(Mono.just(buffer));
+    }
+
+    private boolean isUpstreamDown(Throwable error) {
+        for (Throwable t = error; t != null; t = t.getCause()) {
+            if (t instanceof ConnectException || t instanceof UnknownHostException) {
+                return true;
+            }
+            if (t instanceof ResponseStatusException e
+                    && e.getStatusCode().isSameCodeAs(HttpStatus.GATEWAY_TIMEOUT)) {
+                return true;
+            }
+        }
+        return false;
+    }
+}
