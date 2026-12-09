@@ -1,6 +1,7 @@
 package com.evcharging.gateway;
 
 import java.nio.charset.StandardCharsets;
+import java.util.regex.Pattern;
 
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
@@ -15,6 +16,9 @@ import reactor.core.publisher.Mono;
 @Component
 @Order(Ordered.HIGHEST_PRECEDENCE)
 public class DotSegmentFilter implements WebFilter {
+
+    private static final Pattern ENCODED_DOT = Pattern.compile("%2e", Pattern.CASE_INSENSITIVE);
+    private static final Pattern PATH_PARAMS = Pattern.compile("(;|%3b).*", Pattern.CASE_INSENSITIVE);
 
     private static final String BODY = """
             {"title":"Bad Request","status":400,"detail":"The path is not valid."}""";
@@ -34,7 +38,7 @@ public class DotSegmentFilter implements WebFilter {
     private boolean hasDotSegment(String rawPath) {
         for (String segment : rawPath.split("/")) {
             // tomcat ignores ";params", so "..;" still means ".."
-            String decoded = segment.replaceAll("(?i)%2e", ".").replaceAll("(?i)(;|%3b).*", "");
+            String decoded = PATH_PARAMS.matcher(ENCODED_DOT.matcher(segment).replaceAll(".")).replaceAll("");
             if (decoded.equals(".") || decoded.equals("..")) {
                 return true;
             }
