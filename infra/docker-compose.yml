@@ -121,7 +121,7 @@ services:
       station-service: { condition: service_started }
       booking-service: { condition: service_started }
       analytics-service: { condition: service_started }
-      web: { condition: service_healthy }
+      web: { condition: service_started }
     ports:
       - "${GATEWAY_PORT:-8080}:8080"
 
