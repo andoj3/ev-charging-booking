@@ -1,0 +1,64 @@
+<main class="status">
+  <h1>Service status</h1>
+
+  @if (allDown()) {
+    <div class="banner" role="alert">
+      <mat-icon aria-hidden="true">error</mat-icon>
+      No service answers. The gateway may be unreachable.
+    </div>
+  } @else {
+    @for (s of down(); track s.name) {
+      <div class="banner" role="alert">
+        <mat-icon aria-hidden="true">error</mat-icon>
+        {{ s.name }} service is unreachable.
+      </div>
+    }
+  }
+
+  <table mat-table [dataSource]="statuses()" aria-label="Service status">
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef>Service</th>
+      <td mat-cell *matCellDef="let s">{{ s.name }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="state">
+      <th mat-header-cell *matHeaderCellDef>Status</th>
+      <td mat-cell *matCellDef="let s">
+        @switch (s.state) {
+          @case ('up') {
+            <mat-icon aria-hidden="true">check_circle</mat-icon> UP
+          }
+          @case ('down') {
+            <mat-icon aria-hidden="true">error</mat-icon> DOWN
+          }
+          @default {
+            <mat-icon aria-hidden="true">hourglass_empty</mat-icon> Checking
+          }
+        }
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="response">
+      <th mat-header-cell *matHeaderCellDef>Response</th>
+      <td mat-cell *matCellDef="let s">{{ s.responseMs === null ? '-' : s.responseMs + ' ms' }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="updated">
+      <th mat-header-cell *matHeaderCellDef>Last updated</th>
+      <td mat-cell *matCellDef="let s">
+        @if (s.lastUpdated) {
+          {{ s.lastUpdated | athensTime }}
+        } @else {
+          -
+        }
+        @if (s.downSince) {
+          <br />
+          <span class="since">unreachable since {{ s.downSince | athensTime }}</span>
+        }
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="columns"></tr>
+    <tr mat-row *matRowDef="let row; columns: columns" [class.down]="row.state === 'down'"></tr>
+  </table>
+</main>

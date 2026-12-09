@@ -57,7 +57,7 @@ services:
       retries: 10
     volumes: [rabbitmq-data:/var/lib/rabbitmq]
 
-  # service ports are published only until the gateway exists
+  # to reach one service directly, add: ports: ["8081:8081"]
   auth-service:
     build: ../services/auth-service
     image: evcharging/auth-service:dev
@@ -69,7 +69,6 @@ services:
       DB_PASSWORD: ${AUTH_DB_PASSWORD}
     depends_on:
       auth-db: { condition: service_healthy }
-    ports: ["${AUTH_PORT:-8081}:8081"]
 
   station-service:
     build: ../services/station-service
@@ -82,7 +81,6 @@ services:
       DB_PASSWORD: ${STATION_DB_PASSWORD}
     depends_on:
       station-db: { condition: service_healthy }
-    ports: ["${STATION_PORT:-8082}:8082"]
 
   booking-service:
     build: ../services/booking-service
@@ -95,7 +93,6 @@ services:
       DB_PASSWORD: ${BOOKING_DB_PASSWORD}
     depends_on:
       booking-db: { condition: service_healthy }
-    ports: ["${BOOKING_PORT:-8083}:8083"]
 
   analytics-service:
     build: ../services/analytics-service
@@ -108,7 +105,35 @@ services:
       DB_PASSWORD: ${ANALYTICS_DB_PASSWORD}
     depends_on:
       analytics-db: { condition: service_healthy }
-    ports: ["${ANALYTICS_PORT:-8084}:8084"]
+
+  gateway:
+    build: ../gateway
+    image: evcharging/gateway:dev
+    restart: unless-stopped
+    environment:
+      AUTH_URL: http://auth-service:8081
+      STATION_URL: http://station-service:8082
+      BOOKING_URL: http://booking-service:8083
+      ANALYTICS_URL: http://analytics-service:8084
+      WEB_URL: http://web:80
+    depends_on:
+      auth-service: { condition: service_started }
+      station-service: { condition: service_started }
+      booking-service: { condition: service_started }
+      analytics-service: { condition: service_started }
+      web: { condition: service_started }
+    ports:
+      - "${GATEWAY_PORT:-8080}:8080"
+
+  web:
+    build: ../web
+    image: evcharging/web:dev
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
 
 volumes:
   auth-db-data:

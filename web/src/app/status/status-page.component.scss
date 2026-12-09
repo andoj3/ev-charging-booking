@@ -1,0 +1,37 @@
+.status {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+}
+
+table {
+  width: 100%;
+}
+
+mat-icon {
+  vertical-align: middle;
+}
+
+.down {
+  background: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+
+  td {
+    color: inherit;
+  }
+
+  .since {
+    font-weight: 500;
+  }
+}
