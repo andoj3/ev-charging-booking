@@ -25,3 +25,11 @@ management:
   endpoint:
     health:
       show-components: always
+
+logging:
+  level:
+    # both log the JSON parser message, which can quote a password from a malformed body
+    org.springframework.web.method.HandlerMethod: INFO
+    org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver: INFO
+    # its WARN on a duplicate key prints the email; unexpected errors are still logged by the handler
+    org.hibernate.orm.jdbc.error: ERROR
