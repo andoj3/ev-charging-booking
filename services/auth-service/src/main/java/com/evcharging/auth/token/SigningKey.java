@@ -51,7 +51,7 @@ public class SigningKey {
         return publicJwk;
     }
 
-    public RSAKey privateJwk() {
+    RSAKey privateJwk() {
         return privateJwk;
     }
 
