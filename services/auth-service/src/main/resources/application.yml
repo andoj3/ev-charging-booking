@@ -17,6 +17,13 @@ spring:
 server:
   port: ${SERVER_PORT:8081}
 
+auth:
+  jwt:
+    # mapped by hand: relaxed binding would turn the variable into auth.jwt.private.key
+    private-key: ${AUTH_JWT_PRIVATE_KEY:}
+    issuer: evcharging-auth
+    lifetime: PT60M
+
 management:
   endpoints:
     web:
