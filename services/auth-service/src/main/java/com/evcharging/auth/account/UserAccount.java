@@ -25,7 +25,6 @@ public class UserAccount {
 
     private String displayName;
 
-    // role is set once here and has no setter
     @Enumerated(EnumType.STRING)
     private Role role;
 

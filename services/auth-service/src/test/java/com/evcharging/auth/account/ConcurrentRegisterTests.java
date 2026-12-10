@@ -4,12 +4,14 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.RepeatedTest;
@@ -62,7 +64,7 @@ class ConcurrentRegisterTests {
 
             List<Integer> statuses = new ArrayList<>();
             for (Future<Integer> result : results) {
-                statuses.add(result.get());
+                statuses.add(result.get(10, TimeUnit.SECONDS));
             }
 
             assertThat(statuses).filteredOn(status -> status == 201).hasSize(1);
@@ -77,6 +79,7 @@ class ConcurrentRegisterTests {
                 """.formatted(email);
         HttpRequest request = HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/api/auth/register"))
                 .header("Content-Type", "application/json")
+                .timeout(Duration.ofSeconds(10))
                 .POST(HttpRequest.BodyPublishers.ofString(body))
                 .build();
         return http.send(request, HttpResponse.BodyHandlers.discarding()).statusCode();
