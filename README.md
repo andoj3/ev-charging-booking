@@ -4,7 +4,7 @@
 
 A booking system for EV charging stations, built with microservices. Final year project for my BSc in Computer Science.
 
-Still in progress. At the moment the four services run, each with its own database, behind an API gateway. The web app shows a live status page for the services. Login and booking come next.
+Still in progress. At the moment the four services run, each with its own database, behind an API gateway. Drivers can register and log in, and get a signed token (RS256). The web app shows a live status page for the services. Station search and booking come next.
 
 ## Tech
 
@@ -35,10 +35,23 @@ You need Docker Desktop.
 ```bash
 cd infra
 cp .env.example .env
+```
+
+Generate your own signing key for login tokens (Git Bash, from the repo root; never commit it):
+
+```bash
+grep -v '^AUTH_JWT_PRIVATE_KEY=' infra/.env > infra/.env.tmp && mv infra/.env.tmp infra/.env
+echo "AUTH_JWT_PRIVATE_KEY=$(openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 | openssl pkcs8 -topk8 -nocrypt -outform DER | openssl base64 -A)" >> infra/.env
+```
+
+```bash
+cd infra
 docker compose up --build
 ```
 
 Then open http://localhost:8080 for the status page. The pings also go through the gateway, for example http://localhost:8080/api/auth/ping or http://localhost:8080/api/stations/ping.
+
+Register with `POST /api/auth/register` (`email`, `password`, `displayName`) and log in with `POST /api/auth/login` (`email`, `password`), which returns a token.
 
 ## Tests
 
