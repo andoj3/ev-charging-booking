@@ -15,6 +15,7 @@ import org.springframework.stereotype.Component;
 
 import com.nimbusds.jose.JOSEException;
 import com.nimbusds.jose.JWSAlgorithm;
+import com.nimbusds.jose.jwk.JWKSet;
 import com.nimbusds.jose.jwk.KeyUse;
 import com.nimbusds.jose.jwk.RSAKey;
 
@@ -52,6 +53,10 @@ public class SigningKey {
 
     public RSAKey privateJwk() {
         return privateJwk;
+    }
+
+    public JWKSet publicJwkSet() {
+        return new JWKSet(publicJwk);
     }
 
     // causes are not chained: their messages can quote part of the value
