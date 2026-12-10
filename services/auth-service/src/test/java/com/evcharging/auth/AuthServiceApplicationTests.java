@@ -20,11 +20,13 @@ class AuthServiceApplicationTests {
 
     @Test
     void contextStartsAndFlywayAppliesBaseline() {
-        var current = flyway.info().current();
+        var info = flyway.info();
 
-        assertThat(current).isNotNull();
-        assertThat(current.getVersion().getVersion()).isEqualTo("1");
-        assertThat(current.getDescription()).isEqualTo("baseline");
-        assertThat(current.getState().isApplied()).isTrue();
+        assertThat(info.applied())
+                .anySatisfy(migration -> {
+                    assertThat(migration.getVersion().getVersion()).isEqualTo("1");
+                    assertThat(migration.getDescription()).isEqualTo("baseline");
+                });
+        assertThat(info.pending()).isEmpty();
     }
 }
