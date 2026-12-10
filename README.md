@@ -30,11 +30,10 @@ Everything goes through the gateway on 8080. RabbitMQ management UI: 15672.
 
 ## Run
 
-You need Docker Desktop.
+You need Docker Desktop. From the repo root:
 
 ```bash
-cd infra
-cp .env.example .env
+cp infra/.env.example infra/.env
 ```
 
 Generate your own signing key for login tokens (Git Bash, from the repo root; never commit it):
