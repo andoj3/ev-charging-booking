@@ -10,6 +10,7 @@ import org.springframework.core.annotation.Order;
 import org.springframework.core.io.buffer.DataBuffer;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.security.authentication.AuthenticationServiceException;
 import org.springframework.stereotype.Component;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.server.ServerWebExchange;
@@ -30,7 +31,8 @@ public class UpstreamUnavailableHandler implements WebExceptionHandler {
         if (!isUpstreamDown(error) || exchange.getResponse().isCommitted()) {
             return Mono.error(error);
         }
-        log.warn("503 for {}: {}", exchange.getRequest().getPath(), rootCause(error).getClass().getSimpleName());
+        String reason = isKeySetUnavailable(error) ? "key set unavailable" : rootCause(error).getClass().getSimpleName();
+        log.warn("503 for {}: {}", exchange.getRequest().getPath(), reason);
         var response = exchange.getResponse();
         response.setStatusCode(HttpStatus.SERVICE_UNAVAILABLE);
         response.getHeaders().setContentType(MediaType.APPLICATION_PROBLEM_JSON);
@@ -39,12 +41,24 @@ public class UpstreamUnavailableHandler implements WebExceptionHandler {
     }
 
     private boolean isUpstreamDown(Throwable error) {
+        if (isKeySetUnavailable(error)) {
+            return true;
+        }
         for (Throwable t = error; t != null; t = t.getCause()) {
             if (t instanceof ConnectException || t instanceof UnknownHostException) {
                 return true;
             }
             if (t instanceof ResponseStatusException e
                     && e.getStatusCode().isSameCodeAs(HttpStatus.GATEWAY_TIMEOUT)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean isKeySetUnavailable(Throwable error) {
+        for (Throwable t = error; t != null; t = t.getCause()) {
+            if (t instanceof AuthenticationServiceException) {
                 return true;
             }
         }
