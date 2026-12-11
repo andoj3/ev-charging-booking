@@ -23,6 +23,7 @@ auth:
     private-key: ${AUTH_JWT_PRIVATE_KEY:}
     issuer: evcharging-auth
     lifetime: PT60M
+    clock-skew: 60s
 
 management:
   endpoints:
