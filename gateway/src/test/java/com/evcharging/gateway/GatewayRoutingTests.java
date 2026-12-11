@@ -50,6 +50,7 @@ class GatewayRoutingTests {
     @DynamicPropertySource
     static void upstreamUrls(DynamicPropertyRegistry registry) {
         registry.add("AUTH_URL", auth::baseUrl);
+        registry.add("AUTH_JWKS_URI", () -> auth.baseUrl() + "/.well-known/jwks.json");
         registry.add("STATION_URL", station::baseUrl);
         registry.add("BOOKING_URL", booking::baseUrl);
         registry.add("ANALYTICS_URL", analytics::baseUrl);
@@ -61,6 +62,10 @@ class GatewayRoutingTests {
         for (var upstream : allUpstreams()) {
             upstream.resetAll();
         }
+        auth.stubFor(get(urlEqualTo("/.well-known/jwks.json"))
+                .willReturn(aResponse()
+                        .withHeader("Content-Type", "application/json")
+                        .withBody(TestTokens.keySetJson())));
     }
 
     // TC-006
@@ -83,9 +88,9 @@ class GatewayRoutingTests {
     void eachPrefixGoesToItsOwnUpstream() {
         assertRoutedTo(auth, "/api/auth/ping");
         assertRoutedTo(station, "/api/stations/ping");
-        assertRoutedTo(station, "/api/connectors/1");
+        assertRoutedTo(station, "/api/connectors/1", TestTokens.valid());
         assertRoutedTo(booking, "/api/bookings/ping");
-        assertRoutedTo(booking, "/api/availability");
+        assertRoutedTo(booking, "/api/availability", TestTokens.valid());
         assertRoutedTo(analytics, "/api/analytics/ping");
         assertRoutedTo(web, "/status");
     }
@@ -121,9 +126,17 @@ class GatewayRoutingTests {
     }
 
     private void assertRoutedTo(WireMockExtension expected, String path) {
+        assertRoutedTo(expected, path, null);
+    }
+
+    private void assertRoutedTo(WireMockExtension expected, String path, String token) {
         expected.stubFor(get(urlEqualTo(path)).willReturn(aResponse().withStatus(200)));
 
-        client.get().uri(path).exchange().expectStatus().isOk();
+        var request = client.get().uri(path);
+        if (token != null) {
+            request = request.header("Authorization", "Bearer " + token);
+        }
+        request.exchange().expectStatus().isOk();
 
         expected.verify(1, getRequestedFor(urlEqualTo(path)));
         for (var other : allUpstreams()) {

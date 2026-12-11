@@ -10,12 +10,14 @@ import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 import com.evcharging.auth.account.EmailAlreadyUsedException;
+import com.evcharging.auth.account.UnknownAccountException;
 import com.evcharging.auth.login.AccountDisabledException;
 import com.evcharging.auth.login.InvalidCredentialsException;
 
@@ -44,6 +46,21 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(AccountDisabledException.class)
     public ProblemDetail handleAccountDisabled(AccountDisabledException e) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN, e.getMessage());
+    }
+
+    // same answer as a bad token, so the client goes back to login
+    @ExceptionHandler(UnknownAccountException.class)
+    public ResponseEntity<ProblemDetail> handleUnknownAccount(UnknownAccountException e) {
+        log.debug("401: {}", e.getMessage());
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                .header(HttpHeaders.WWW_AUTHENTICATE, "Bearer")
+                .body(ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, "A valid token is required."));
+    }
+
+    // a @PreAuthorize denial is thrown inside the controller call, so it lands here, not in the filter chain
+    @ExceptionHandler(AccessDeniedException.class)
+    public ProblemDetail handleAccessDenied(AccessDeniedException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN, "You do not have access to this resource.");
     }
 
     @ExceptionHandler(Exception.class)

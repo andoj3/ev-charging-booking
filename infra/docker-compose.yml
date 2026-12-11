@@ -113,6 +113,7 @@ services:
     restart: unless-stopped
     environment:
       AUTH_URL: http://auth-service:8081
+      AUTH_JWKS_URI: http://auth-service:8081/.well-known/jwks.json
       STATION_URL: http://station-service:8082
       BOOKING_URL: http://booking-service:8083
       ANALYTICS_URL: http://analytics-service:8084
