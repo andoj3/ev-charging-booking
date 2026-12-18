@@ -43,6 +43,8 @@ grep -v '^AUTH_JWT_PRIVATE_KEY=' infra/.env > infra/.env.tmp && mv infra/.env.tm
 echo "AUTH_JWT_PRIVATE_KEY=$(openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 | openssl pkcs8 -topk8 -nocrypt -outform DER | openssl base64 -A)" >> infra/.env
 ```
 
+In `infra/.env`, also replace the placeholders of `AUTH_SUPER_ADMIN_EMAIL` and `AUTH_SUPER_ADMIN_PASSWORD` (at least one letter and one digit). Auth creates this first Super Admin once, on the first start with an empty database, and refuses to start until they are valid. Quote the password if it contains `$`.
+
 ```bash
 cd infra
 docker compose up --build
