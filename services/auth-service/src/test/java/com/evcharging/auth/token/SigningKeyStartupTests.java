@@ -17,7 +17,6 @@ import com.evcharging.auth.TestKeys;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-// TC-036
 @Testcontainers
 @ExtendWith(OutputCaptureExtension.class)
 class SigningKeyStartupTests {

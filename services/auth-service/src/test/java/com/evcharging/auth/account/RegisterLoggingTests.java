@@ -20,7 +20,6 @@ import com.evcharging.auth.TestcontainersConfiguration;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-// TC-034
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, properties = {
         "logging.level.org.springframework.web=DEBUG",
         "logging.level.com.evcharging=DEBUG"})

@@ -50,7 +50,6 @@ class StationKeySetTests {
         publish(TestTokens.keySetJson());
     }
 
-    // TC-069
     @Test
     void keySetIsFetchedOnceForManyRequests() {
         for (int i = 0; i < 5; i++) {
@@ -60,7 +59,6 @@ class StationKeySetTests {
         assertThat(keySetRequests()).isEqualTo(1);
     }
 
-    // TC-069
     @Test
     void unknownKidCausesExactlyOneFetchAndANewKeyIsPickedUp() {
         assertThat(status(token)).isEqualTo(404);
@@ -81,7 +79,7 @@ class StationKeySetTests {
         assertThat(keySetRequests()).isEqualTo(4);
     }
 
-    // TC-071: an unknown kid empties the cache before the fetch, so a failed fetch leaves no key
+    // an unknown kid empties the cache before the fetch, so a failed fetch leaves no key
     @Test
     void unknownKidWhileTheKeySetFailsLeavesNoKeyUntilItRecovers() {
         assertThat(status(token)).isEqualTo(404);

@@ -46,7 +46,6 @@ describe('ServiceStatusService', () => {
     expect(latest.every((s) => s.lastUpdated !== null)).toBe(true);
   });
 
-  // TC-009
   it('marks only the failing service down and keeps its last update time', () => {
     vi.advanceTimersByTime(1);
     answer();

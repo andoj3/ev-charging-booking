@@ -22,7 +22,6 @@ import com.nimbusds.jose.util.JSONObjectUtils;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-// TC-048
 @Testcontainers
 @ExtendWith(OutputCaptureExtension.class)
 class LoginLoggingTests {

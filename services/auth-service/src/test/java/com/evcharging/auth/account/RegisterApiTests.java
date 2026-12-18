@@ -38,7 +38,6 @@ class RegisterApiTests {
         jdbc.update("delete from users");
     }
 
-    // TC-026
     @Test
     void validRegistrationCreatesADriver() {
         var result = register("""
@@ -64,7 +63,6 @@ class RegisterApiTests {
                 .doesNotContain("correct-horse-1");
     }
 
-    // TC-027
     @Test
     void roleEnabledAndIdInTheBodyAreIgnored() {
         var result = register("""
@@ -81,7 +79,6 @@ class RegisterApiTests {
         assertThat(row.get("enabled")).isEqualTo(true);
     }
 
-    // TC-028
     @Test
     void sameEmailInAnotherCaseIsAConflict() {
         assertThat(register(body("eleni@example.com", "correct-horse-1", "Eleni"))).hasStatus(HttpStatus.CREATED);
@@ -92,7 +89,6 @@ class RegisterApiTests {
         assertThat(userCount()).isEqualTo(1);
     }
 
-    // TC-028
     @Test
     void emailHeldByAStationAdminIsAConflict() {
         jdbc.update("insert into users (email, password_hash, display_name, role) values (?, ?, ?, ?)",
@@ -104,7 +100,6 @@ class RegisterApiTests {
         assertThat(userCount()).isEqualTo(1);
     }
 
-    // TC-029
     @Test
     void allInvalidFieldsAreReportedAndNothingIsStored() {
         var result = register(body("eleni", "short", "  "));
@@ -118,7 +113,6 @@ class RegisterApiTests {
         assertThat(userCount()).isZero();
     }
 
-    // TC-029
     @Test
     void oneInvalidFieldGivesOneEntry() {
         var result = register(body("eleni@example.com", "abcdefgh", "Eleni"));
@@ -130,7 +124,6 @@ class RegisterApiTests {
         assertThat(userCount()).isZero();
     }
 
-    // TC-029
     @Test
     void missingFieldsAreRequired() {
         var result = register("{}");
@@ -143,7 +136,6 @@ class RegisterApiTests {
         assertThat(userCount()).isZero();
     }
 
-    // TC-030
     @ParameterizedTest
     @ValueSource(strings = {
             "{\"email\": ",
@@ -160,7 +152,6 @@ class RegisterApiTests {
         assertThat(userCount()).isZero();
     }
 
-    // TC-033
     @Test
     void samePasswordGivesDifferentHashes() {
         register(body("first@example.com", "same-pass-1", "First"));

@@ -19,7 +19,6 @@ import com.nimbusds.jose.util.JSONObjectUtils;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-// TC-038
 @SpringBootTest
 @AutoConfigureMockMvc
 @Import(TestcontainersConfiguration.class)

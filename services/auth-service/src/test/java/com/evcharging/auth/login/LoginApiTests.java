@@ -43,7 +43,6 @@ class LoginApiTests {
         register("eleni@example.com", PASSWORD);
     }
 
-    // TC-041
     @Test
     void correctPasswordGivesAToken() throws Exception {
         for (String email : List.of("Eleni@example.com", "  ELENI@EXAMPLE.COM  ")) {
@@ -63,7 +62,6 @@ class LoginApiTests {
         }
     }
 
-    // TC-042
     @Test
     void everyCredentialFailureGivesTheSame401() throws Exception {
         var unknownEmail = login("nobody@example.com", PASSWORD);
@@ -81,7 +79,6 @@ class LoginApiTests {
         }
     }
 
-    // TC-042
     @Test
     void noLockoutAfterTenWrongPasswords() {
         for (int i = 0; i < 10; i++) {
@@ -91,7 +88,6 @@ class LoginApiTests {
         assertThat(login("eleni@example.com", PASSWORD)).hasStatus(HttpStatus.OK);
     }
 
-    // TC-043
     @Test
     void missingFieldsGive400() {
         assertMissing("{\"password\": \"correct-horse-1\"}", List.of(error("email", "Email is required")));
@@ -101,7 +97,6 @@ class LoginApiTests {
         assertMissing("{}", List.of(error("email", "Email is required"), error("password", "Password is required")));
     }
 
-    // TC-043
     @Test
     void malformedBodyGives400WithNoErrors() {
         var result = post("{\"email\": \"eleni@example.com\", \"password\": ");
@@ -111,7 +106,6 @@ class LoginApiTests {
         assertThat(result).bodyJson().extractingPath("$.errors").asList().isEmpty();
     }
 
-    // TC-044
     @Test
     void disabledAccountGives403OnlyWithTheRightPassword() throws Exception {
         jdbc.update("update users set enabled = false where email = 'eleni@example.com'");
@@ -131,7 +125,6 @@ class LoginApiTests {
                 .isEqualTo(unknownEmail.getResponse().getContentAsString());
     }
 
-    // TC-046
     @Test
     void passwordOf72BytesWorksAndOneMoreCharacterDoesNot() {
         String password72Bytes = "α".repeat(35) + "12";

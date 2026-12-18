@@ -41,7 +41,6 @@ class GatewayUpstreamFailureTests {
         registry.add("STATION_URL", slowStation::baseUrl);
     }
 
-    // TC-018
     @Test
     void upstreamThatIsDownAnswers503Quickly() {
         long start = System.nanoTime();
@@ -53,7 +52,6 @@ class GatewayUpstreamFailureTests {
         assertThat(Duration.ofNanos(System.nanoTime() - start)).isLessThan(Duration.ofSeconds(3));
     }
 
-    // TC-019
     @Test
     void upstreamThatAnswersTooSlowlyGets503AfterResponseTimeout() {
         slowStation.stubFor(get(urlEqualTo("/api/stations/ping"))

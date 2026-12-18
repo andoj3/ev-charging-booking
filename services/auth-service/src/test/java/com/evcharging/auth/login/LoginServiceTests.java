@@ -29,7 +29,6 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-// TC-045
 class LoginServiceTests {
 
     private static final PasswordEncoder REAL_ENCODER = PasswordEncoderFactories.createDelegatingPasswordEncoder();

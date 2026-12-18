@@ -17,7 +17,6 @@ import org.springframework.security.oauth2.jwt.Jwt;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.params.provider.Arguments.arguments;
 
-// TC-057
 class TokenRulesTests {
 
     private static final String SUB = "3f6c2a8e-6b1d-4c1e-9a57-0d2f4b8e7c11";

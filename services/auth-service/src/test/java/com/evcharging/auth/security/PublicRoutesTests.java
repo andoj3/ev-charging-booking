@@ -26,7 +26,6 @@ import com.evcharging.auth.token.TokenIssuer;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-// TC-052
 @SpringBootTest
 @AutoConfigureMockMvc
 @Import(TestcontainersConfiguration.class)
