@@ -1,6 +1,7 @@
 package com.evcharging.gateway;
 
 import java.net.ConnectException;
+import java.net.NoRouteToHostException;
 import java.net.UnknownHostException;
 import java.nio.charset.StandardCharsets;
 
@@ -45,7 +46,9 @@ public class UpstreamUnavailableHandler implements WebExceptionHandler {
             return true;
         }
         for (Throwable t = error; t != null; t = t.getCause()) {
-            if (t instanceof ConnectException || t instanceof UnknownHostException) {
+            // only failures before the request reached the service; a reset mid-request stays a 500
+            if (t instanceof ConnectException || t instanceof NoRouteToHostException
+                    || t instanceof UnknownHostException) {
                 return true;
             }
             if (t instanceof ResponseStatusException e
