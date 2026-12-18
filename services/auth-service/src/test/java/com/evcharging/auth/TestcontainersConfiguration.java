@@ -10,6 +10,9 @@ import org.testcontainers.utility.DockerImageName;
 @TestConfiguration(proxyBeanMethods = false)
 public class TestcontainersConfiguration {
 
+	public static final String SUPER_ADMIN_EMAIL = "seeded-admin@example.com";
+	public static final String SUPER_ADMIN_PASSWORD = "seeded-admin-1";
+
 	@Bean
 	@ServiceConnection
 	public PostgreSQLContainer postgresContainer() {
@@ -19,6 +22,14 @@ public class TestcontainersConfiguration {
 	@Bean
 	public DynamicPropertyRegistrar signingKeyProperty() {
 		return registry -> registry.add("auth.jwt.private-key", TestKeys::signingKeyBase64);
+	}
+
+	@Bean
+	public DynamicPropertyRegistrar superAdminProperties() {
+		return registry -> {
+			registry.add("auth.super-admin.email", () -> SUPER_ADMIN_EMAIL);
+			registry.add("auth.super-admin.password", () -> SUPER_ADMIN_PASSWORD);
+		};
 	}
 
 }

@@ -18,6 +18,7 @@ import org.testcontainers.utility.DockerImageName;
 
 import com.evcharging.auth.AuthServiceApplication;
 import com.evcharging.auth.TestKeys;
+import com.evcharging.auth.TestcontainersConfiguration;
 import com.nimbusds.jose.util.JSONObjectUtils;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -83,7 +84,9 @@ class LoginLoggingTests {
                 "--spring.datasource.password=" + postgres.getPassword(),
                 "--logging.level.org.springframework.web=DEBUG",
                 "--logging.level.com.evcharging=DEBUG",
-                "--AUTH_JWT_PRIVATE_KEY=" + key);
+                "--AUTH_JWT_PRIVATE_KEY=" + key,
+                "--AUTH_SUPER_ADMIN_EMAIL=" + TestcontainersConfiguration.SUPER_ADMIN_EMAIL,
+                "--AUTH_SUPER_ADMIN_PASSWORD=" + TestcontainersConfiguration.SUPER_ADMIN_PASSWORD);
     }
 
     private HttpResponse<String> post(int port, String path, String body) throws Exception {
