@@ -1,6 +1,7 @@
 <app-auth-layout>
+<div class="content">
   <h1>Log in</h1>
-  <p class="sub">Find a free connector and book your slot.</p>
+  <p class="sub">Find a free connector and book your slot before you set off.</p>
 
   @if (notice(); as text) {
     <p class="notice" role="status">{{ text }}</p>
@@ -35,10 +36,12 @@
       }
     </div>
 
-    <button type="button" class="link" (click)="showResetNote.set(!showResetNote())"
-      [attr.aria-expanded]="showResetNote()" aria-controls="reset-note">
-      Forgot password?
-    </button>
+    <div class="row">
+      <button type="button" class="link" (click)="showResetNote.set(!showResetNote())"
+        [attr.aria-expanded]="showResetNote()" aria-controls="reset-note">
+        Forgot password?
+      </button>
+    </div>
     @if (showResetNote()) {
       <p class="reset-note" id="reset-note">Password reset isn't available yet. Contact the platform operator.</p>
     }
@@ -49,4 +52,5 @@
   </form>
 
   <p class="alt">New here? <a routerLink="/register">Create a driver account</a></p>
+</div>
 </app-auth-layout>

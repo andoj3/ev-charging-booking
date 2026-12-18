@@ -13,7 +13,10 @@ import { BrandPanelComponent } from './brand-panel.component';
         <main class="form-area">
           <ng-content />
         </main>
-        <a class="status-link" routerLink="/status">Service status</a>
+        <footer class="foot">
+          <span>© 2026 ChargeAhead EV</span>
+          <a routerLink="/status">Service status</a>
+        </footer>
       </div>
       <app-brand-panel class="panel" />
     </div>

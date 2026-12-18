@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 
 interface Slot {
-  time: string;
-  free: boolean;
+  label: string;
+  taken: boolean;
 }
 
 @Component({
@@ -11,12 +11,9 @@ interface Slot {
   styleUrl: './brand-panel.component.scss',
 })
 export class BrandPanelComponent {
-  protected readonly slots: Slot[] = [
-    { time: '17:00', free: false },
-    { time: '17:30', free: false },
-    { time: '18:00', free: true },
-    { time: '18:30', free: true },
-    { time: '19:00', free: true },
-    { time: '19:30', free: false },
-  ];
+  protected readonly hours = ['14:00', '', '15:00', '', '16:00', '', '17:00', ''];
+  protected readonly slots: Slot[] = [false, false, true, true, false, true, false, false].map((taken) => ({
+    taken,
+    label: taken ? 'Taken' : 'Free',
+  }));
 }

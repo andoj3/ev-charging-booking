@@ -5,11 +5,11 @@
       <a [routerLink]="item.path" routerLinkActive="active" ariaCurrentWhenActive="page">{{ item.label }}</a>
     }
   </nav>
-  <div class="account">
+  <div class="who">
     @if (auth.displayName(); as name) {
       <span class="name" [title]="name">{{ name }}</span>
     }
     <span class="role">{{ auth.roleLabel() }}</span>
-    <button type="button" class="logout" (click)="logout()">Log out</button>
   </div>
+  <button type="button" class="logout" (click)="logout()">Log out</button>
 </header>

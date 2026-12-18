@@ -1,20 +1,30 @@
+.content {
+  width: 100%;
+  max-width: 360px;
+}
+
 h1 {
-  margin: 0 0 0.5rem;
-  font-size: 2rem;
-  line-height: 1.2;
+  margin: 0 0 8px;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 
 .sub {
-  margin: 0 0 1.5rem;
+  margin: 0 0 32px;
   color: var(--ev-ink-soft);
+  font-size: 16px;
+  line-height: 1.5;
 }
 
 .notice,
 .form-error {
-  margin: 0 0 1rem;
-  padding: 0.75rem;
+  margin: 0 0 20px;
+  padding: 12px;
   border: 1px solid var(--ev-line);
   border-radius: var(--ev-radius);
+  font-size: 14px;
 }
 
 .form-error {
@@ -23,28 +33,36 @@ h1 {
 }
 
 .field {
-  margin-bottom: 1rem;
+  margin-bottom: 20px;
 }
 
 label {
   display: block;
-  margin-bottom: 0.25rem;
+  margin-bottom: 6px;
+  font-size: 14px;
   font-weight: 600;
 }
 
 input {
   box-sizing: border-box;
   width: 100%;
-  padding: 0.625rem 0.75rem;
-  border: 1px solid var(--ev-ink-soft);
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #cfc8bb;
   border-radius: var(--ev-radius);
   background: var(--ev-surface);
   color: var(--ev-ink);
   font: inherit;
-  transition: border-color 150ms ease;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
 
   &:hover {
-    border-color: var(--ev-ink);
+    border-color: var(--ev-ink-soft);
+  }
+
+  &:focus-visible {
+    border-color: var(--ev-accent);
+    outline: none;
+    box-shadow: 0 0 0 2px var(--ev-page), 0 0 0 4px var(--ev-accent);
   }
 
   &[aria-invalid='true'] {
@@ -56,52 +74,62 @@ input {
   position: relative;
 
   input {
-    padding-right: 4.5rem;
+    padding-right: 64px;
   }
 }
 
 .toggle {
   position: absolute;
   top: 50%;
-  right: 0.5rem;
+  right: 8px;
   transform: translateY(-50%);
-  padding: 0.25rem 0.5rem;
+  padding: 4px;
   border: 0;
   border-radius: var(--ev-radius);
   background: transparent;
   color: var(--ev-accent);
   font: inherit;
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
 }
 
 .field-error {
-  margin: 0.25rem 0 0;
+  margin: 4px 0 0;
   color: var(--ev-error);
-  font-size: 0.875rem;
+  font-size: 14px;
+}
+
+.row {
+  display: flex;
+  justify-content: flex-end;
+  margin: -8px 0 24px;
 }
 
 .link {
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--ev-ink-soft);
+  color: var(--ev-accent);
   font: inherit;
-  font-size: 0.875rem;
-  text-decoration: underline;
+  font-size: 14px;
   cursor: pointer;
+
+  &:hover {
+    color: var(--ev-accent-hover);
+  }
 }
 
 .reset-note {
-  margin: 0.5rem 0 0;
+  margin: -12px 0 24px;
   color: var(--ev-ink-soft);
-  font-size: 0.875rem;
+  font-size: 14px;
 }
 
 .primary {
   display: block;
   width: 100%;
-  margin-top: 1.5rem;
-  padding: 0.75rem 1rem;
+  height: 48px;
   border: 0;
   border-radius: var(--ev-radius);
   background: var(--ev-accent);
@@ -119,6 +147,11 @@ input {
     background: var(--ev-accent-press);
   }
 
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--ev-page), 0 0 0 4px var(--ev-accent);
+  }
+
   &:disabled {
     opacity: 0.7;
     cursor: default;
@@ -126,6 +159,12 @@ input {
 }
 
 .alt {
-  margin: 1.5rem 0 0;
+  margin: 24px 0 0;
   color: var(--ev-ink-soft);
+  font-size: 14px;
+
+  a {
+    color: var(--ev-accent);
+    text-decoration: none;
+  }
 }

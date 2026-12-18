@@ -1,21 +1,28 @@
 .header {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr auto;
   align-items: center;
-  gap: 0.5rem 1.5rem;
-  padding: 0.75rem 1rem;
+  gap: 8px 16px;
+  padding: 12px 16px;
   border-bottom: 1px solid var(--ev-line);
   background: var(--ev-page);
 }
 
+app-brand {
+  grid-area: 1 / 1;
+}
+
+.logout {
+  grid-area: 1 / 2;
+}
+
 .menu {
+  grid-area: 2 / 1;
   display: flex;
-  gap: 1rem;
-  order: 3;
-  width: 100%;
+  gap: 16px;
 
   a {
-    padding: 0.25rem 0;
+    padding: 4px 0;
     border-bottom: 2px solid transparent;
     color: var(--ev-ink-soft);
     text-decoration: none;
@@ -32,16 +39,17 @@
   }
 }
 
-.account {
+.who {
+  grid-area: 2 / 2;
   display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-left: auto;
+  gap: 8px;
+  justify-self: end;
   min-width: 0;
 }
 
 .name {
-  max-width: 10rem;
+  min-width: 0;
+  max-width: 7rem;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -53,12 +61,13 @@
 }
 
 .logout {
-  padding: 0.375rem 0.75rem;
+  padding: 6px 12px;
   border: 1px solid var(--ev-line);
   border-radius: var(--ev-radius);
   background: transparent;
   color: var(--ev-ink);
   font: inherit;
+  white-space: nowrap;
   cursor: pointer;
   transition: background-color 150ms ease, border-color 150ms ease;
 
@@ -73,9 +82,13 @@
 }
 
 @media (min-width: 640px) {
+  .header {
+    display: flex;
+    gap: 24px;
+  }
+
   .menu {
-    order: 0;
-    width: auto;
+    margin-right: auto;
   }
 
   .name {

@@ -8,24 +8,26 @@ import { RouterLink } from '@angular/router';
   styles: `
     .brand {
       display: inline-flex;
+      flex: none;
       align-items: center;
-      gap: 0.5rem;
+      gap: 8px;
       font-family: var(--ev-font-heading);
-      font-weight: 800;
-      font-size: 1.25rem;
+      font-weight: 700;
+      font-size: 20px;
       letter-spacing: -0.02em;
       color: var(--ev-ink);
       text-decoration: none;
     }
     .badge {
-      padding: 0 0.375rem;
+      padding: 1px 5px;
       border: 1px solid var(--ev-accent);
-      border-radius: var(--ev-radius);
+      border-radius: 4px;
       color: var(--ev-accent);
-      font-size: 0.6875rem;
+      font-family: var(--ev-font-ui);
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.04em;
-      line-height: 1.25rem;
+      line-height: 1.5;
     }
   `,
 })
