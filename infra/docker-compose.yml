@@ -80,6 +80,7 @@ services:
       DB_URL: jdbc:postgresql://station-db:5432/station
       DB_USER: station
       DB_PASSWORD: ${STATION_DB_PASSWORD}
+      AUTH_JWKS_URI: http://auth-service:8081/.well-known/jwks.json
     depends_on:
       station-db: { condition: service_healthy }
 
