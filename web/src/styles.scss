@@ -30,7 +30,7 @@ html {
   --ev-radius: 6px;
   --ev-font-heading: Manrope, 'Source Sans 3', sans-serif;
   --ev-font-ui: 'Source Sans 3', system-ui, sans-serif;
-  --ev-focus: 2px solid var(--ev-accent);
+  --ev-ring: 0 0 0 2px var(--ev-page), 0 0 0 4px var(--ev-accent);
 
   --mat-sys-primary: var(--ev-accent);
   --mat-sys-on-primary: #ffffff;
@@ -61,16 +61,18 @@ h2 {
 
 a {
   color: var(--ev-accent);
-  transition: color 150ms ease;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: text-decoration-thickness 150ms ease;
 
   &:hover {
-    color: var(--ev-accent-hover);
+    text-decoration-thickness: 2px;
   }
 }
 
 :focus-visible {
-  outline: var(--ev-focus);
-  outline-offset: 2px;
+  outline: none;
+  box-shadow: var(--ev-ring);
 }
 
 .mat-mdc-snack-bar-container {

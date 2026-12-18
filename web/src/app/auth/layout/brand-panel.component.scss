@@ -1,9 +1,11 @@
 :host {
-  --map-land: #f2eee6;
-  --map-sea: #e2e8ec;
-  --map-street: #ddd5c7;
-  --map-label: #8a939c;
-  --map-coast: #c9d3da;
+  --map-land: #123352;
+  --map-sea: #0b2238;
+  --map-street: #2a4a68;
+  --map-label: #8fa5ba;
+  --map-coast: #3a5b79;
+  --panel-bg: #0f2b45;
+  --panel-ink: #fbf9f4;
   --slot-free-bg: #e3f1e8;
   --slot-free-ink: #1e6b3a;
   --slot-free-line: #b9dcc5;
@@ -16,7 +18,7 @@
   position: relative;
   height: 100%;
   overflow: hidden;
-  border-left: 1px solid var(--ev-line);
+  background: var(--panel-bg);
 }
 
 .map {
@@ -69,8 +71,8 @@
 }
 
 .pin {
-  fill: var(--ev-accent);
-  stroke: var(--ev-page);
+  fill: var(--panel-ink);
+  stroke: var(--panel-bg);
   stroke-width: 3;
 }
 
@@ -78,8 +80,9 @@
   position: absolute;
   top: 56px;
   left: 56px;
-  max-width: 420px;
+  max-width: 440px;
   margin: 0;
+  color: var(--panel-ink);
   font-family: var(--ev-font-heading);
   font-size: 30px;
   font-weight: 700;
@@ -94,9 +97,10 @@
   box-sizing: border-box;
   width: 340px;
   padding: 16px;
-  border: 1px solid var(--ev-line);
+  border: 1px solid var(--panel-ink);
   border-radius: var(--ev-radius);
-  background: var(--ev-surface);
+  background: var(--panel-ink);
+  color: var(--ev-ink);
 }
 
 .card-head {
