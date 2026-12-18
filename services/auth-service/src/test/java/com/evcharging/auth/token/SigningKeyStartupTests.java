@@ -13,6 +13,7 @@ import org.testcontainers.utility.DockerImageName;
 
 import com.evcharging.auth.AuthServiceApplication;
 import com.evcharging.auth.TestKeys;
+import com.evcharging.auth.TestcontainersConfiguration;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -58,6 +59,8 @@ class SigningKeyStartupTests {
                 "--spring.datasource.url=" + postgres.getJdbcUrl(),
                 "--spring.datasource.username=" + postgres.getUsername(),
                 "--spring.datasource.password=" + postgres.getPassword(),
-                "--AUTH_JWT_PRIVATE_KEY=" + keyValue);
+                "--AUTH_JWT_PRIVATE_KEY=" + keyValue,
+                "--AUTH_SUPER_ADMIN_EMAIL=" + TestcontainersConfiguration.SUPER_ADMIN_EMAIL,
+                "--AUTH_SUPER_ADMIN_PASSWORD=" + TestcontainersConfiguration.SUPER_ADMIN_PASSWORD);
     }
 }

@@ -61,7 +61,7 @@ public class RegistrationService {
         }
     }
 
-    private static boolean violatesEmailConstraint(Throwable e) {
+    static boolean violatesEmailConstraint(Throwable e) {
         for (Throwable cause = e; cause != null; cause = cause.getCause()) {
             if (cause instanceof ConstraintViolationException violation) {
                 return EMAIL_CONSTRAINT.equalsIgnoreCase(violation.getConstraintName());
