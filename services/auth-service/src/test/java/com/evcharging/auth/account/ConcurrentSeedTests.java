@@ -10,8 +10,11 @@ import java.util.concurrent.TimeUnit;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.RepeatedTest;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.system.CapturedOutput;
+import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.context.annotation.Import;
 import org.springframework.jdbc.core.JdbcTemplate;
 
@@ -21,6 +24,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest
 @Import(TestcontainersConfiguration.class)
+@ExtendWith(OutputCaptureExtension.class)
 class ConcurrentSeedTests {
 
     private static final int THREADS = 5;
@@ -37,7 +41,7 @@ class ConcurrentSeedTests {
     }
 
     @RepeatedTest(5)
-    void fiveSimultaneousSeedsGiveOneSuperAdmin() throws Exception {
+    void fiveSimultaneousSeedsGiveOneSuperAdmin(CapturedOutput output) throws Exception {
         CountDownLatch start = new CountDownLatch(1);
         List<Future<?>> results = new ArrayList<>();
 
@@ -58,5 +62,6 @@ class ConcurrentSeedTests {
         assertThat(jdbc.queryForObject("select count(*) from users where role = 'SUPER_ADMIN'", Integer.class))
                 .isEqualTo(1);
         assertThat(jdbc.queryForObject("select count(*) from users", Integer.class)).isEqualTo(1);
+        assertThat(output.getOut()).contains("Super Admin was created by another instance");
     }
 }

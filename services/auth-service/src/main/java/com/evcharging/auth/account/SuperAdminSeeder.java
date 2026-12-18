@@ -65,6 +65,7 @@ public class SuperAdminSeeder implements SmartInitializingSingleton {
                 displayName,
                 Role.SUPER_ADMIN,
                 clock.instant());
+        // no surrounding transaction: a failed insert leaves it rollback-only, so the re-check needs a new one
         try {
             UserAccount saved = accounts.saveAndFlush(account);
             log.info("Super Admin created with id {}", saved.getId());
