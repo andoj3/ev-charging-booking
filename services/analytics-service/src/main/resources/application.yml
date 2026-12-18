@@ -17,6 +17,13 @@ spring:
 server:
   port: ${SERVER_PORT:8084}
 
+security:
+  jwt:
+    jwk-set-uri: ${AUTH_JWKS_URI:http://localhost:8081/.well-known/jwks.json}
+    issuer: evcharging-auth
+    clock-skew: 60s
+    key-set-timeout: 2s
+
 management:
   endpoints:
     web:
