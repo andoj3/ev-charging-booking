@@ -68,6 +68,8 @@ services:
       DB_USER: auth
       DB_PASSWORD: ${AUTH_DB_PASSWORD}
       AUTH_JWT_PRIVATE_KEY: ${AUTH_JWT_PRIVATE_KEY:?set AUTH_JWT_PRIVATE_KEY in infra/.env}
+      AUTH_SUPER_ADMIN_EMAIL: ${AUTH_SUPER_ADMIN_EMAIL:-}
+      AUTH_SUPER_ADMIN_PASSWORD: ${AUTH_SUPER_ADMIN_PASSWORD:-}
     depends_on:
       auth-db: { condition: service_healthy }
 

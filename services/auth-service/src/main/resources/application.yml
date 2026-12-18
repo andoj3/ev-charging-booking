@@ -24,6 +24,10 @@ auth:
     issuer: evcharging-auth
     lifetime: PT60M
     clock-skew: 60s
+  super-admin:
+    email: ${AUTH_SUPER_ADMIN_EMAIL:}
+    password: ${AUTH_SUPER_ADMIN_PASSWORD:}
+    display-name: Super Admin
 
 management:
   endpoints:
