@@ -74,7 +74,6 @@ class GatewayTokenTests {
                 .withBody(TestTokens.keySetJson())));
     }
 
-    // TC-059
     @Test
     void publicRoutesWorkWithoutATokenAndIgnoreAStaleOne() {
         String expired = "Bearer " + TestTokens.expiredSecondsAgo(3600);
@@ -97,7 +96,6 @@ class GatewayTokenTests {
         web.verify(2, getRequestedFor(urlEqualTo("/status")));
     }
 
-    // TC-060
     @Test
     void protectedRoutesWithoutAValidTokenGet401AndReachNoService() {
         List<String> paths = List.of("/api/auth/me", "/api/stations", "/api/connectors/1", "/api/availability",
@@ -112,7 +110,6 @@ class GatewayTokenTests {
         assertNoServiceCalled();
     }
 
-    // TC-061
     @Test
     void everyBadTokenGetsTheSame401() {
         Map<String, String> bad = new LinkedHashMap<>();
@@ -136,7 +133,6 @@ class GatewayTokenTests {
         station.verify(1, getRequestedFor(urlEqualTo("/api/stations/x")));
     }
 
-    // TC-065
     @Test
     void wellKnownPathsGive404AndReachNoUpstream() {
         for (String path : List.of("/.well-known/jwks.json", "/.well-known/openid-configuration")) {

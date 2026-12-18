@@ -55,7 +55,6 @@ class TokenRoundTripTests {
         jdbc.update("delete from users");
     }
 
-    // TC-039
     @Test
     void loginTokenVerifiesAgainstThePublishedKeySet() throws Exception {
         String userId = register();
@@ -73,7 +72,6 @@ class TokenRoundTripTests {
         assertThat(Duration.between(decoded.getIssuedAt(), decoded.getExpiresAt())).isEqualTo(Duration.ofHours(1));
     }
 
-    // TC-040
     @Test
     void tokenSignedByAnotherKeyIsRejected() throws Exception {
         register();
@@ -92,7 +90,6 @@ class TokenRoundTripTests {
                 .hasMessageContaining("Invalid signature");
     }
 
-    // TC-040
     @Test
     void editedPayloadIsRejected() throws Exception {
         register();

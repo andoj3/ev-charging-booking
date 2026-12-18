@@ -26,7 +26,6 @@ class TokenIssuerTests {
     private static final Clock FIXED = Clock.fixed(Instant.parse("2026-12-15T09:00:00.789Z"), ZoneOffset.UTC);
     private static final UUID USER = UUID.fromString("3f6c2a8e-6b1d-4c1e-9a57-0d2f4b8e7c11");
 
-    // TC-037
     @Test
     void headerHasExactlyAlgTypAndKid() throws Exception {
         var signingKey = new SigningKey(KEY);
@@ -39,7 +38,6 @@ class TokenIssuerTests {
         assertThat(header.get("kid")).isEqualTo(signingKey.keyId());
     }
 
-    // TC-037
     @Test
     void claimsAreExactlyIssSubRoleIatExp() throws Exception {
         var token = issuer(new SigningKey(KEY)).issue(USER, Role.DRIVER);
@@ -53,7 +51,6 @@ class TokenIssuerTests {
         assertThat(((Number) claims.get("exp")).longValue()).isEqualTo(1797328800L);
     }
 
-    // TC-037
     @Test
     void expiresAtIsOneHourAfterTheWholeSecond() {
         var token = issuer(new SigningKey(KEY)).issue(USER, Role.DRIVER);
@@ -63,7 +60,6 @@ class TokenIssuerTests {
         assertThat(token.toString()).doesNotContain(token.value());
     }
 
-    // TC-047
     @Test
     void tokenStillVerifiesAfterARestartWithTheSameKey() throws Exception {
         var beforeRestart = new SigningKey(KEY);

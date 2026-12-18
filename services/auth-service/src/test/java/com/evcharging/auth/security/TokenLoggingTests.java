@@ -26,7 +26,6 @@ import com.evcharging.auth.token.SigningKey;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-// TC-066
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, properties = {
         "logging.level.org.springframework.security=DEBUG",
         "logging.level.com.evcharging=DEBUG"})

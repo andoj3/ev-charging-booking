@@ -72,7 +72,6 @@ class GatewayKeySetFaultTests {
         }
     }
 
-    // TC-064
     @Test
     void cachedKeyKeepsWorkingWhenTheKeySetFails() {
         startKeySet();
@@ -84,7 +83,6 @@ class GatewayKeySetFaultTests {
         station.verify(2, getRequestedFor(urlEqualTo("/api/stations/x")));
     }
 
-    // TC-064
     @Test
     void noKeyAndKeySetDownGives503QuicklyThenRecoversWithoutRestart() {
         long start = System.nanoTime();
@@ -95,7 +93,6 @@ class GatewayKeySetFaultTests {
         expectForwarded(token);
     }
 
-    // TC-064
     @Test
     void noKeyAndKeySetTooSlowGives503WithinTheTimeout() {
         keySet.start();
@@ -115,7 +112,6 @@ class GatewayKeySetFaultTests {
         station.verify(0, getRequestedFor(anyUrl()));
     }
 
-    // TC-064
     @Test
     void unknownKidWhileTheKeySetFailsGives503AndKeepsTheCachedKey() {
         startKeySet();

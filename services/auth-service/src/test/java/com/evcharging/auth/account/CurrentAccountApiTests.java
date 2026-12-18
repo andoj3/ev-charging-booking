@@ -51,7 +51,6 @@ class CurrentAccountApiTests {
         tokens = new BadTokens(signingKey);
     }
 
-    // TC-053
     @Test
     void driverGetsTheirAccountWithATokenFromLogin() throws Exception {
         register("eleni@example.com");
@@ -72,7 +71,6 @@ class CurrentAccountApiTests {
         assertThat(result).bodyText().doesNotContain("$2a$", "{bcrypt}", "password", "enabled");
     }
 
-    // TC-053
     @Test
     void adminRolesComeFromTheDatabaseRow() {
         for (Role role : new Role[] {Role.STATION_ADMIN, Role.SUPER_ADMIN}) {
@@ -88,7 +86,6 @@ class CurrentAccountApiTests {
         }
     }
 
-    // TC-054
     @Test
     void missingOrUnusableTokenGives401() {
         var noHeader = me(null);
@@ -103,7 +100,6 @@ class CurrentAccountApiTests {
         }
     }
 
-    // TC-055
     @Test
     void everyBadTokenGivesTheSame401() throws Exception {
         UUID id = insert("eleni@example.com", Role.DRIVER);
@@ -128,7 +124,6 @@ class CurrentAccountApiTests {
         assertThat(me("Bearer " + tokens.expiredSecondsAgo(id, 30))).hasStatus(HttpStatus.OK);
     }
 
-    // TC-056
     @Test
     void disabledAccountStillGets200AndNothingIsWritten() {
         UUID id = insert("eleni@example.com", Role.DRIVER);
@@ -144,7 +139,6 @@ class CurrentAccountApiTests {
                 .isEqualTo(updatedAt);
     }
 
-    // TC-056
     @Test
     void validTokenWithoutAnAccountGives401() {
         insert("eleni@example.com", Role.DRIVER);

@@ -52,7 +52,6 @@ class GatewayKeySetTests {
         station.stubFor(any(anyUrl()).willReturn(aResponse().withStatus(200)));
     }
 
-    // TC-062
     @Test
     void validTokenIsForwardedUnchangedAndTheKeySetFetchedOnce() {
         String header = "Bearer " + TestTokens.valid();
@@ -72,7 +71,6 @@ class GatewayKeySetTests {
         assertThat(keySetRequests()).isEqualTo(1);
     }
 
-    // TC-063
     @Test
     void unknownKidCausesExactlyOneFetchAndANewKeyIsPickedUp() {
         client.get().uri("/api/stations/x").header(HttpHeaders.AUTHORIZATION, "Bearer " + TestTokens.valid())

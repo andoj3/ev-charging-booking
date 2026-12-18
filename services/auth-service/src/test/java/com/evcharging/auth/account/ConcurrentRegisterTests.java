@@ -25,7 +25,6 @@ import com.evcharging.auth.TestcontainersConfiguration;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-// TC-031
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @Import(TestcontainersConfiguration.class)
 class ConcurrentRegisterTests {

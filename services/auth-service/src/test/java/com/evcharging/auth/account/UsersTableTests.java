@@ -13,7 +13,6 @@ import com.evcharging.auth.TestcontainersConfiguration;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-// TC-025
 @SpringBootTest
 @Import(TestcontainersConfiguration.class)
 class UsersTableTests {

@@ -68,7 +68,6 @@ class GatewayRoutingTests {
                         .withBody(TestTokens.keySetJson())));
     }
 
-    // TC-006
     @Test
     void authPingIsForwardedWithUpstreamBody() {
         auth.stubFor(get(urlEqualTo("/api/auth/ping"))
@@ -83,7 +82,6 @@ class GatewayRoutingTests {
         auth.verify(1, getRequestedFor(urlEqualTo("/api/auth/ping")));
     }
 
-    // TC-007
     @Test
     void eachPrefixGoesToItsOwnUpstream() {
         assertRoutedTo(auth, "/api/auth/ping");
@@ -95,7 +93,6 @@ class GatewayRoutingTests {
         assertRoutedTo(web, "/status");
     }
 
-    // TC-008
     @Test
     void internalPathsReturn404AndReachNoUpstream() {
         client.get().uri("/internal/connectors/1/bookability").exchange()
@@ -106,7 +103,6 @@ class GatewayRoutingTests {
         }
     }
 
-    // TC-020
     @Test
     void pathsWithDotSegmentsAreRejectedBeforeAnyUpstreamCall() {
         for (var path : List.of(

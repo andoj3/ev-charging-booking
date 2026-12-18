@@ -80,6 +80,7 @@ services:
       DB_URL: jdbc:postgresql://station-db:5432/station
       DB_USER: station
       DB_PASSWORD: ${STATION_DB_PASSWORD}
+      AUTH_JWKS_URI: http://auth-service:8081/.well-known/jwks.json
     depends_on:
       station-db: { condition: service_healthy }
 
@@ -92,6 +93,7 @@ services:
       DB_URL: jdbc:postgresql://booking-db:5432/booking
       DB_USER: booking
       DB_PASSWORD: ${BOOKING_DB_PASSWORD}
+      AUTH_JWKS_URI: http://auth-service:8081/.well-known/jwks.json
     depends_on:
       booking-db: { condition: service_healthy }
 
@@ -104,6 +106,7 @@ services:
       DB_URL: jdbc:postgresql://analytics-db:5432/analytics
       DB_USER: analytics
       DB_PASSWORD: ${ANALYTICS_DB_PASSWORD}
+      AUTH_JWKS_URI: http://auth-service:8081/.well-known/jwks.json
     depends_on:
       analytics-db: { condition: service_healthy }
 

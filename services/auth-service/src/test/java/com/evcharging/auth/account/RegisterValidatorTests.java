@@ -17,7 +17,6 @@ class RegisterValidatorTests {
     private static final String PASSWORD = "correct-horse-1";
     private static final String NAME = "Eleni P.";
 
-    // TC-021
 
     @ParameterizedTest
     @NullAndEmptySource
@@ -55,7 +54,6 @@ class RegisterValidatorTests {
         assertThat(errors(email, PASSWORD, NAME)).isEmpty();
     }
 
-    // TC-022
 
     @ParameterizedTest
     @NullAndEmptySource
@@ -120,7 +118,6 @@ class RegisterValidatorTests {
                 .containsExactly(error("password", "Password must be 8 to 64 characters"));
     }
 
-    // TC-023
 
     @ParameterizedTest
     @NullAndEmptySource
@@ -151,7 +148,6 @@ class RegisterValidatorTests {
         assertThat(errors(EMAIL, PASSWORD, " " + "n".repeat(50))).isEmpty();
     }
 
-    // TC-024
 
     @Test
     void allInvalidFieldsAreReportedInOrder() {

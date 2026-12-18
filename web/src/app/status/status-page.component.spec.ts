@@ -34,7 +34,6 @@ describe('StatusPageComponent', () => {
     expect(el.querySelector('[role="alert"]')).toBeNull();
   });
 
-  // TC-010
   it('shows a banner naming the service that is down', () => {
     const el = render([
       status('Authentication', 'up'),

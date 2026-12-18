@@ -19,7 +19,6 @@ import com.nimbusds.jose.jwk.KeyUse;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-// TC-035
 class SigningKeyTests {
 
     private static final String KEY = TestKeys.signingKeyBase64();
