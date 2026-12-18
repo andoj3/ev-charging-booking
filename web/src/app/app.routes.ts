@@ -1,11 +1,13 @@
 import { Routes } from '@angular/router';
-import { homeRedirect, roleGuard } from './auth/auth.guards';
+import { guestOnly, homeRedirect, roleGuard } from './auth/auth.guards';
+import { LoginComponent } from './auth/login/login.component';
 import { NotFoundComponent } from './not-found/not-found.component';
 import { RolePlaceholderComponent } from './shell/role-placeholder.component';
 import { StatusPageComponent } from './status/status-page.component';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', canActivate: [homeRedirect], children: [] },
+  { path: 'login', canActivate: [guestOnly], component: LoginComponent },
   { path: 'status', component: StatusPageComponent },
   {
     path: 'map',

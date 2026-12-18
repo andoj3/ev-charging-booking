@@ -1,0 +1,29 @@
+<aside class="panel" aria-label="Preview of the station map">
+  <svg class="map" viewBox="0 0 600 700" preserveAspectRatio="xMidYMid slice" role="img"
+    aria-label="Simplified map of the Thessaloniki waterfront with four charging stations">
+    <path class="sea" d="M0 330 L170 300 L330 380 L400 700 L0 700 Z" />
+    <path class="coast" d="M0 330 L170 300 L330 380 L400 700" />
+    <path class="street" d="M0 250 L330 215 L600 290" />
+    <path class="street" d="M60 190 L370 150 L600 230" />
+    <path class="street" d="M250 120 L330 380" />
+    <circle class="pin" cx="205" cy="262" r="6" />
+    <circle class="pin" cx="330" cy="240" r="6" />
+    <circle class="pin selected" cx="395" cy="470" r="8" />
+    <circle class="pin" cx="470" cy="330" r="6" />
+  </svg>
+
+  <p class="line">Plan the charge before you leave.</p>
+
+  <article class="card" aria-label="Example station">
+    <h2>Kalamaria</h2>
+    <p class="connector">Connector 2 · CCS2 · 50 kW</p>
+    <ul class="slots">
+      @for (slot of slots; track slot.time) {
+        <li [class.free]="slot.free">
+          <span class="time">{{ slot.time }}</span>
+          <span class="state">{{ slot.free ? 'Free' : 'Taken' }}</span>
+        </li>
+      }
+    </ul>
+  </article>
+</aside>

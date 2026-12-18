@@ -1,0 +1,45 @@
+.split {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 100vh;
+}
+
+.form-column {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+}
+
+.form-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: 22.5rem;
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+.status-link {
+  color: var(--ev-ink-soft);
+  font-size: 0.875rem;
+}
+
+.panel {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .split {
+    grid-template-columns: 45fr 55fr;
+  }
+
+  .form-column {
+    padding: 2rem 3rem;
+  }
+
+  .panel {
+    display: block;
+  }
+}
