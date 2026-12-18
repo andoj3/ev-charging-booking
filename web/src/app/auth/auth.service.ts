@@ -48,7 +48,7 @@ export class AuthService {
     }
   }
 
-  checkSession(): SessionState {
+  takeSessionState(): SessionState {
     const token = this.tokenSignal();
     if (token !== null) {
       const claims = readClaims(token);

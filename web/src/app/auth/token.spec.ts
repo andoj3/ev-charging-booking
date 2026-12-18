@@ -1,4 +1,4 @@
-import { fakeToken } from './fake-token';
+import { fakeToken } from '../../testing/fake-token';
 import { isExpired, readClaims } from './token';
 
 describe('readClaims', () => {

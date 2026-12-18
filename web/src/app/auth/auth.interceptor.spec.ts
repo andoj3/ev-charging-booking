@@ -5,7 +5,7 @@ import { Router } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { authInterceptor } from './auth.interceptor';
 import { AuthService, TOKEN_KEY } from './auth.service';
-import { fakeToken, secondsFromNow } from './fake-token';
+import { fakeToken, secondsFromNow } from '../../testing/fake-token';
 import { NO_ACCESS_MESSAGE } from './no-access';
 
 describe('authInterceptor', () => {

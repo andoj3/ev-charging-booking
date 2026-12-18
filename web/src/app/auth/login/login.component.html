@@ -3,7 +3,7 @@
   <h1>Log in</h1>
   <p class="sub">Find a free connector and book your slot before you set off.</p>
 
-  @if (notice(); as text) {
+  @if (notice; as text) {
     <p class="notice" role="status">{{ text }}</p>
   }
   @if (formError(); as text) {

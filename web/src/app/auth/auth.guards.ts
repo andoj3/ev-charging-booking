@@ -12,7 +12,7 @@ function loginTree(router: Router, expired: boolean) {
 export const roleGuard = (...allowed: Role[]): CanActivateFn => () => {
   const auth = inject(AuthService);
   const router = inject(Router);
-  const state = auth.checkSession();
+  const state = auth.takeSessionState();
   if (state !== 'active') {
     return loginTree(router, state === 'expired');
   }
@@ -27,7 +27,7 @@ export const roleGuard = (...allowed: Role[]): CanActivateFn => () => {
 export const guestOnly: CanActivateFn = () => {
   const auth = inject(AuthService);
   const router = inject(Router);
-  if (auth.checkSession() === 'active') {
+  if (auth.takeSessionState() === 'active') {
     return router.createUrlTree([ROLE_HOME[auth.role()!]]);
   }
   return true;
@@ -36,7 +36,7 @@ export const guestOnly: CanActivateFn = () => {
 export const homeRedirect: CanActivateFn = () => {
   const auth = inject(AuthService);
   const router = inject(Router);
-  const state = auth.checkSession();
+  const state = auth.takeSessionState();
   if (state === 'active') {
     return router.createUrlTree([ROLE_HOME[auth.role()!]]);
   }

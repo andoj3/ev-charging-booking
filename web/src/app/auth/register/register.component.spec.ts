@@ -5,7 +5,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router, provideRouter } from '@angular/router';
 import { authInterceptor } from '../auth.interceptor';
 import { TOKEN_KEY } from '../auth.service';
-import { fakeToken, secondsFromNow } from '../fake-token';
+import { fakeToken, secondsFromNow } from '../../../testing/fake-token';
 import { RegisterComponent } from './register.component';
 
 describe('RegisterComponent', () => {

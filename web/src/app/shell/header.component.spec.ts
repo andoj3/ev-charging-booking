@@ -5,7 +5,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router, provideRouter } from '@angular/router';
 import { authInterceptor } from '../auth/auth.interceptor';
 import { AuthService, TOKEN_KEY } from '../auth/auth.service';
-import { fakeToken, secondsFromNow } from '../auth/fake-token';
+import { fakeToken, secondsFromNow } from '../../testing/fake-token';
 import { App } from '../app';
 import { HeaderComponent } from './header.component';
 
@@ -17,7 +17,7 @@ describe('HeaderComponent', () => {
   const configure = () => {
     TestBed.configureTestingModule({
       providers: [
-        provideRouter([]),
+        provideRouter([{ path: '**', children: [] }]),
         provideHttpClient(withInterceptors([authInterceptor])),
         provideHttpClientTesting(),
         { provide: MatSnackBar, useValue: { open: vi.fn() } },
@@ -83,6 +83,18 @@ describe('HeaderComponent', () => {
     expect(fixture.nativeElement.querySelector('.name')).toBeNull();
     expect(fixture.nativeElement.querySelector('.role').textContent).toContain('Driver');
     expect(auth.loggedIn()).toBe(true);
+  });
+
+  it('marks the current page link with aria-current', async () => {
+    logIn('DRIVER');
+    http.expectOne('/api/auth/me').flush({ displayName: 'Eleni P.' });
+    await TestBed.inject(Router).navigateByUrl('/bookings');
+    const fixture = await render();
+
+    const current = [...fixture.nativeElement.querySelectorAll('nav a')].filter(
+      (a) => (a as HTMLElement).getAttribute('aria-current') === 'page',
+    );
+    expect(current.map((a) => (a as HTMLElement).textContent?.trim())).toEqual(['My bookings']);
   });
 
   it('has a labelled navigation inside the header', async () => {

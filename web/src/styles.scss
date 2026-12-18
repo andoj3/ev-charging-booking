@@ -25,8 +25,7 @@ html {
   --ev-accent-hover: #09406f;
   --ev-accent-press: #073556;
   --ev-error: #b8472f;
-  --ev-free: #1f7a45;
-  --ev-taken: #b3261e;
+  --ev-input-line: #87909a;
   --ev-radius: 6px;
   --ev-font-heading: Manrope, 'Source Sans 3', sans-serif;
   --ev-font-ui: 'Source Sans 3', system-ui, sans-serif;
@@ -71,8 +70,15 @@ a {
 }
 
 :focus-visible {
-  outline: none;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
   box-shadow: var(--ev-ring);
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: CanvasText;
+  }
 }
 
 .mat-mdc-snack-bar-container {

@@ -5,7 +5,7 @@ import { Router } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { authInterceptor } from './auth.interceptor';
 import { AuthService, TOKEN_KEY } from './auth.service';
-import { fakeToken, secondsFromNow } from './fake-token';
+import { fakeToken, secondsFromNow } from '../../testing/fake-token';
 
 describe('AuthService', () => {
   let http: HttpTestingController;
@@ -106,7 +106,7 @@ describe('AuthService', () => {
       auth.restore();
 
       expect(auth.role()).toBe('SUPER_ADMIN');
-      expect(auth.checkSession()).toBe('active');
+      expect(auth.takeSessionState()).toBe('active');
       http.expectOne('/api/auth/me').flush({ displayName: 'Super Admin' });
       expect(auth.displayName()).toBe('Super Admin');
     });
@@ -119,8 +119,8 @@ describe('AuthService', () => {
 
       expect(sessionStorage.getItem(TOKEN_KEY)).toBeNull();
       expect(auth.loggedIn()).toBe(false);
-      expect(auth.checkSession()).toBe('expired');
-      expect(auth.checkSession()).toBe('none');
+      expect(auth.takeSessionState()).toBe('expired');
+      expect(auth.takeSessionState()).toBe('none');
       http.expectNone('/api/auth/me');
     });
 
@@ -135,14 +135,14 @@ describe('AuthService', () => {
       auth.restore();
 
       expect(sessionStorage.getItem(TOKEN_KEY)).toBeNull();
-      expect(auth.checkSession()).toBe('none');
+      expect(auth.takeSessionState()).toBe('none');
       http.expectNone('/api/auth/me');
     });
 
     it('does nothing when nothing is stored', () => {
       const auth = setup();
       auth.restore();
-      expect(auth.checkSession()).toBe('none');
+      expect(auth.takeSessionState()).toBe('none');
     });
 
     it('stays logged in when the name cannot be loaded', () => {
@@ -158,7 +158,7 @@ describe('AuthService', () => {
     });
   });
 
-  describe('checkSession', () => {
+  describe('takeSessionState', () => {
     it('notices a token that expired while the page was open', () => {
       vi.useFakeTimers();
       try {
@@ -166,11 +166,11 @@ describe('AuthService', () => {
         auth.login('a@b.gr', 'secret123').subscribe();
         http.expectOne('/api/auth/login').flush({ accessToken: tokenFor('DRIVER', 60) });
         http.expectOne('/api/auth/me').flush({ displayName: 'A' });
-        expect(auth.checkSession()).toBe('active');
+        expect(auth.takeSessionState()).toBe('active');
 
         vi.advanceTimersByTime(61_000);
 
-        expect(auth.checkSession()).toBe('expired');
+        expect(auth.takeSessionState()).toBe('expired');
         expect(sessionStorage.getItem(TOKEN_KEY)).toBeNull();
         expect(auth.loggedIn()).toBe(false);
       } finally {
@@ -193,7 +193,7 @@ describe('AuthService', () => {
       expect(auth.token()).toBeNull();
       expect(auth.displayName()).toBeNull();
       expect(auth.role()).toBeNull();
-      expect(auth.checkSession()).toBe('none');
+      expect(auth.takeSessionState()).toBe('none');
       expect(navigate).toHaveBeenCalledWith(['/login']);
 
       TestBed.inject(HttpClient).get('/api/stations').subscribe();

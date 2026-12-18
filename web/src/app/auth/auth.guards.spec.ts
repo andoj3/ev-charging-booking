@@ -6,7 +6,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { routes } from '../app.routes';
 import { guestOnly, homeRedirect } from './auth.guards';
 import { AuthService, TOKEN_KEY } from './auth.service';
-import { fakeToken, secondsFromNow } from './fake-token';
+import { fakeToken, secondsFromNow } from '../../testing/fake-token';
 import { NO_ACCESS_MESSAGE } from './no-access';
 import { ROLE_HOME, ROLES, Role } from './roles';
 

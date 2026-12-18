@@ -1,4 +1,4 @@
-import { Component, ElementRef, Injector, afterNextRender, computed, inject, signal } from '@angular/core';
+import { Component, ElementRef, Injector, afterNextRender, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { statusOf } from '../api-error';
@@ -29,16 +29,14 @@ export class LoginComponent {
   });
   protected readonly pending = signal(false);
   protected readonly formError = signal<string | null>(null);
+  protected readonly notice: string | null;
   protected readonly showPassword = signal(false);
   protected readonly showResetNote = signal(false);
   protected readonly submitted = signal(false);
-  protected readonly notice = computed(() => NOTICES[this.reason] ?? null);
-
-  private readonly reason: string;
 
   constructor() {
-    this.reason = inject(ActivatedRoute).snapshot.queryParamMap.get('reason') ?? '';
-    const state = (this.router.getCurrentNavigation()?.extras.state ?? history.state) as { email?: unknown } | null;
+    this.notice = NOTICES[inject(ActivatedRoute).snapshot.queryParamMap.get('reason') ?? ''] ?? null;
+    const state = (this.router.currentNavigation()?.extras.state ?? history.state) as { email?: unknown } | null;
     if (typeof state?.email === 'string') {
       this.form.controls.email.setValue(state.email);
     }
