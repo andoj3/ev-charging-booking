@@ -8,17 +8,82 @@ html {
         primary: mat.$azure-palette,
         tertiary: mat.$blue-palette,
       ),
-      typography: Roboto,
+      typography: (
+        plain-family: 'Source Sans 3',
+        brand-family: Manrope,
+      ),
       density: 0,
     )
   );
+
+  --ev-page: #fbf9f4;
+  --ev-surface: #ffffff;
+  --ev-ink: #1b2733;
+  --ev-ink-soft: #5b6672;
+  --ev-line: #e4dfd5;
+  --ev-accent: #0b4f8a;
+  --ev-accent-hover: #09406f;
+  --ev-accent-press: #073556;
+  --ev-error: #b8472f;
+  --ev-input-line: #87909a;
+  --ev-radius: 6px;
+  --ev-font-heading: Manrope, 'Source Sans 3', sans-serif;
+  --ev-font-ui: 'Source Sans 3', system-ui, sans-serif;
+  --ev-ring: 0 0 0 2px var(--ev-page), 0 0 0 4px var(--ev-accent);
+
+  --mat-sys-primary: var(--ev-accent);
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-surface: var(--ev-page);
+  --mat-sys-background: var(--ev-page);
+  --mat-sys-on-surface: var(--ev-ink);
+  --mat-sys-on-surface-variant: var(--ev-ink-soft);
+  --mat-sys-outline-variant: var(--ev-line);
+  --mat-sys-error: var(--ev-error);
 }
 
 body {
   color-scheme: light;
-  background-color: var(--mat-sys-surface);
-  color: var(--mat-sys-on-surface);
-  font: var(--mat-sys-body-medium);
+  background-color: var(--ev-page);
+  color: var(--ev-ink);
+  font-family: var(--ev-font-ui);
+  font-size: 1rem;
+  line-height: 1.5;
   margin: 0;
-  height: 100%;
+  min-height: 100%;
+}
+
+h1,
+h2 {
+  font-family: var(--ev-font-heading);
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: var(--ev-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: text-decoration-thickness 150ms ease;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: var(--ev-ring);
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: CanvasText;
+  }
+}
+
+.mat-mdc-snack-bar-container {
+  --mat-snack-bar-container-color: var(--ev-ink);
+  --mat-snack-bar-supporting-text-color: var(--ev-page);
+  --mat-snack-bar-button-color: #ffffff;
+  --mat-snack-bar-container-shape: var(--ev-radius);
 }

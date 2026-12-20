@@ -1,0 +1,29 @@
+@use '../auth-form';
+
+.row {
+  display: flex;
+  justify-content: flex-end;
+  margin: -8px 0 24px;
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ev-accent);
+  font: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+.reset-note {
+  margin: -12px 0 24px;
+  color: var(--ev-ink-soft);
+  font-size: 14px;
+}

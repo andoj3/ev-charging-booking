@@ -1,0 +1,42 @@
+<div class="panel" aria-hidden="true">
+  <svg class="map" viewBox="0 0 800 900" preserveAspectRatio="xMidYMid slice">
+    <rect class="land" width="800" height="900" />
+    <path class="sea" d="M0 470 L70 470 L70 440 L95 440 L95 480 L150 485 L150 455 L175 455 L175 492 L260 505 C330 520 380 535 430 555 C500 585 560 625 610 680 C650 725 700 790 760 900 L0 900 Z" />
+    <path class="coast" d="M0 470 L70 470 L70 440 L95 440 L95 480 L150 485 L150 455 L175 455 L175 492 L260 505 C330 520 380 535 430 555 C500 585 560 625 610 680 C650 725 700 790 760 900" />
+    <path class="street major" d="M40 300 L300 340 L520 395 L720 470" />
+    <path class="street mid" d="M120 400 L330 440 L470 480" />
+    <path class="street minor" d="M60 200 L380 250 L800 330" />
+    <path class="street thin" d="M300 120 L330 560 M470 160 L450 600 M620 230 L560 690" />
+    <g class="labels">
+      <text x="150" y="690">THERMAIC GULF</text>
+      <text x="520" y="385" transform="rotate(14 520 385)">EGNATIA</text>
+      <text x="330" y="470" transform="rotate(11 330 470)">TSIMISKI</text>
+      <text x="440" y="585">WHITE TOWER</text>
+      <text x="650" y="650">KALAMARIA</text>
+    </g>
+    <circle class="pin" cx="250" cy="300" r="9" />
+    <circle class="pin" cx="430" cy="395" r="9" />
+    <circle class="pin" cx="560" cy="470" r="9" />
+    <circle class="pin" cx="690" cy="600" r="9" />
+  </svg>
+
+  <p class="headline">Know the connector is free<br />before you get there.</p>
+
+  <div class="card">
+    <div class="card-head">
+      <span class="name">Kalamaria Marina</span>
+      <span class="distance">1.2 km</span>
+    </div>
+    <div class="connector">Connector 2 · CCS2 · 50 kW</div>
+    <div class="strip hours">
+      @for (hour of hours; track $index) {
+        <span>{{ hour }}</span>
+      }
+    </div>
+    <div class="strip">
+      @for (slot of slots; track $index) {
+        <span class="slot" [class.taken]="slot.taken">{{ slot.label }}</span>
+      }
+    </div>
+  </div>
+</div>

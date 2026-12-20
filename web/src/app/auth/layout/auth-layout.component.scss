@@ -1,0 +1,49 @@
+.split {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 100vh;
+}
+
+.form-column {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+}
+
+.form-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 32px 0;
+}
+
+.foot {
+  display: flex;
+  gap: 16px;
+  color: var(--ev-ink-soft);
+  font-size: 13px;
+
+  a {
+    color: var(--ev-accent);
+    font-size: 14px;
+  }
+}
+
+.panel {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .split {
+    grid-template-columns: 45fr 55fr;
+    height: 100vh;
+  }
+
+  .form-column {
+    padding: 40px 64px;
+  }
+
+  .panel {
+    display: block;
+  }
+}

@@ -1,4 +1,7 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { BehaviorSubject } from 'rxjs';
 import { ServiceStatus, ServiceStatusService } from './service-status.service';
 import { StatusPageComponent } from './status-page.component';
@@ -20,12 +23,22 @@ describe('StatusPageComponent', () => {
     statuses$.next(list);
     TestBed.configureTestingModule({
       imports: [StatusPageComponent],
-      providers: [{ provide: ServiceStatusService, useValue: { statuses$ } }],
+      providers: [
+        { provide: ServiceStatusService, useValue: { statuses$ } },
+        provideRouter([]),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+      ],
     });
     const fixture = TestBed.createComponent(StatusPageComponent);
     fixture.detectChanges();
     return fixture.nativeElement as HTMLElement;
   };
+
+  it('offers a way back to the app when nobody is logged in', () => {
+    const el = render([status('Authentication', 'up')]);
+    expect(el.querySelector('app-brand a')?.getAttribute('href')).toBe('/');
+  });
 
   it('shows a row per service with UP text', () => {
     const el = render([status('Authentication', 'up'), status('Station', 'up')]);

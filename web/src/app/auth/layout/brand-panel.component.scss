@@ -1,0 +1,158 @@
+:host {
+  --map-land: #123352;
+  --map-sea: #0b2238;
+  --map-street: #2a4a68;
+  --map-label: #8fa5ba;
+  --map-coast: #3a5b79;
+  --panel-bg: #0f2b45;
+  --panel-ink: #fbf9f4;
+  --slot-free-bg: #e3f1e8;
+  --slot-free-ink: #1e6b3a;
+  --slot-free-line: #b9dcc5;
+  --slot-taken-bg: #f6e1dc;
+  --slot-taken-ink: #8e2f1c;
+  --slot-taken-line: #e7bdb2;
+}
+
+.panel {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: var(--panel-bg);
+}
+
+.map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.land {
+  fill: var(--map-land);
+}
+
+.sea {
+  fill: var(--map-sea);
+}
+
+.coast {
+  fill: none;
+  stroke: var(--map-coast);
+  stroke-width: 1.5;
+}
+
+.street {
+  fill: none;
+  stroke: var(--map-street);
+}
+
+.major {
+  stroke-width: 3;
+}
+
+.mid {
+  stroke-width: 2;
+}
+
+.minor {
+  stroke-width: 1.5;
+}
+
+.thin {
+  stroke-width: 1;
+}
+
+.labels {
+  fill: var(--map-label);
+  font-family: var(--ev-font-ui);
+  font-size: 13px;
+  letter-spacing: 1.5px;
+}
+
+.pin {
+  fill: var(--panel-ink);
+  stroke: var(--panel-bg);
+  stroke-width: 3;
+}
+
+.headline {
+  position: absolute;
+  top: 56px;
+  left: 56px;
+  max-width: 440px;
+  margin: 0;
+  color: var(--panel-ink);
+  font-family: var(--ev-font-heading);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.card {
+  position: absolute;
+  right: 56px;
+  bottom: 56px;
+  box-sizing: border-box;
+  width: 340px;
+  padding: 16px;
+  border: 1px solid var(--panel-ink);
+  border-radius: var(--ev-radius);
+  background: var(--panel-ink);
+  color: var(--ev-ink);
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.name {
+  font-family: var(--ev-font-heading);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.distance {
+  color: var(--ev-ink-soft);
+  font-size: 12px;
+}
+
+.connector {
+  margin: 4px 0 12px;
+  color: var(--ev-ink-soft);
+  font-size: 13px;
+}
+
+.strip {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 3px;
+}
+
+.hours {
+  margin-bottom: 4px;
+  color: var(--ev-ink-soft);
+  font-size: 10px;
+}
+
+.slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  border: 1px solid var(--slot-free-line);
+  border-radius: 3px;
+  background: var(--slot-free-bg);
+  color: var(--slot-free-ink);
+  font-size: 10px;
+  font-weight: 600;
+
+  &.taken {
+    border-color: var(--slot-taken-line);
+    background: var(--slot-taken-bg);
+    color: var(--slot-taken-ink);
+  }
+}
